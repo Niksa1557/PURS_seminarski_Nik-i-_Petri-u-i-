@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <title>Equipment</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h2>Popis opreme</h2>
+  <table border="1">
+    <tr>
+      <th>Naziv</th>
+      <th>RFID</th>
+      <th>Rezervacije</th>
+    </tr>
+    {% for eq in equipment %}
+    <tr>
+      <td>{{ eq.name }}</td>
+      <td>{{ eq.rfid }}</td>
+      <td>
+        {% if eq.reservations %}
+          <ul>
+            {% for res in eq.reservations %}
+              <li>
+                Rezervacija {{ res.id }}:
+                {{ res.start }} - {{ res.end }}
+                <form action="{{ url_for('delete_reservation', rfid=eq.rfid, res_id=res.id) }}" method="post" style="display:inline;">
+                  <button type="submit">Obriši</button>
+                </form>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          Nema rezervacija
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <br>
+  <a href="{{ url_for('logout') }}">Logout</a>
+
+  <!-- JS koji stalno provjerava ima li novog RFID-a -->
+  <script>
+    setInterval(() => {
+      fetch('/rfid-check')
+        .then(res => res.json())
+        .then(data => {
+          if (data.rfid) {
+            window.location.href = `/reserve/${data.rfid}`;
+          }
+        });
+    }, 300); // provjerava svakih 300 ms
+  </script>
+</body>
+</html>

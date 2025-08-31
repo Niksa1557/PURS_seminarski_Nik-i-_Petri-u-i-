@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reservation denied</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_ack.css') }}">
+</head>
+<body>
+    <div class="result-container">
+        <h2>Reservation not available</h2>
+        <p>You have tried to reserve <strong>{{ name }}</strong> from <strong>{{ start }}</strong> to <strong>{{ end }}</strong>. Reservation is not possible on these dates.</p>
+        <p>Go to Equipment page and see the dates that are already reserved. Then try to make a new reservation.</p>
+        <a href="/">Back to Equipment</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div style="max-width: 350px; margin: 5% auto; padding: 2em; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); border-radius: 8px;">
+        <h2 style="text-align:center; margin-bottom: 1em;">Login</h2>
+        <form method="post">
+            <label for="username">Username:</label><br>
+            <input type="text" id="username" name="username" required style="width: 100%; padding: 8px; margin-bottom: 1em;"><br>
+            <label for="password">Password:</label><br>
+            <input type="password" id="password" name="password" required style="width: 100%; padding: 8px; margin-bottom: 1.5em;"><br>
+            <input type="submit" value="Login" style="width: 100%;">
+        </form>
+        {% if error %}
+        <p style="color:red; text-align:center;">{{ error }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+F92EEB2B,Skije1
+E713CC26,Skije2
+1AF132F,Skije3
+C44D7D1E,Pancerice1
+B41C391E,Pancerice2
+DCC67452,Pancerice3
+F6FC7611,Štapovi1
+A4E9911E,Štapovi2
+FA22FB2E,Štapovi3

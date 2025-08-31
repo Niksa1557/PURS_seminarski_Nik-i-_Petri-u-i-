@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reservation Confirmed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_ack.css') }}">
+</head>
+<body>
+    <div class="result-container">
+        <h2>Reservation Successful</h2>
+        <p>You have reserved <strong>{{ name }}</strong> from <strong>{{ start }}</strong> to <strong>{{ end }}</strong>.</p>
+        <a href="/">Back to Equipment</a>
+    </div>
+</body>
+</html>
